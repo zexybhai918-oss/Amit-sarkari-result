@@ -1,53 +1,64 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>AMIT Sarkari Result</title>
+<title>AMIT Sarkari Result - Sabse Tez Update</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}
+body{font-family:Arial;margin:0;background:#e8e8e8}
 .header{background:#b30000;color:#fff;text-align:center;padding:15px}
-.header b{font-size:32px;letter-spacing:3px}
-.insta{background:#000;color:#fff;text-align:center;padding:8px}
+.header b{font-size:38px;letter-spacing:4px}
+.header p{margin:2px;font-size:14px}
+.insta{background:#000;color:#fff;text-align:center;padding:10px;font-size:15px}
 .insta a{color:#ffcc00;font-weight:bold;text-decoration:none}
-.box{background:#fff;margin:10px;padding:10px;border:1px solid #ddd}
-.box h3{background:#0033cc;color:#fff;padding:8px;margin:0}
-.box a{display:block;padding:8px;border-bottom:1px solid #eee;color:#000;text-decoration:none}
-.admin-btn{display:block;text-align:center;background:#000;color:#fff;padding:12px;margin:10px;text-decoration:none;font-weight:bold}
+.banner{width:100%;height:150px;object-fit:cover;display:block}
+.menu{display:flex;background:#0033cc;color:#fff;text-align:center;font-weight:bold;font-size:14px}
+.menu div{flex:1;padding:10px;border-right:1px solid #fff}
+.box{background:#fff;margin:10px;border:2px solid #0033cc;border-radius:8px;overflow:hidden}
+.box h3{background:#0033cc;color:#fff;padding:10px;margin:0;text-align:center}
+.box a{display:block;padding:10px;border-bottom:1px solid #eee;color:#000;text-decoration:none;font-size:15px}
+.box a:hover{background:#fff8dc}
+.new{color:#fff;background:red;padding:2px 6px;font-size:11px;border-radius:4px;font-weight:bold}
+.photo-box{display:flex;gap:10px;padding:10px;overflow-x:auto}
+.photo-box img{width:110px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #ddd}
+.admin-btn{display:block;text-align:center;background:#000;color:#fff;padding:14px;margin:10px;text-decoration:none;font-weight:bold;border-radius:8px}
+.footer{background:#333;color:#fff;text-align:center;padding:15px;font-size:13px}
 </style>
 </head>
 <body>
-<div class="header"><b>AMIT</b><br>SARKARI RESULT<br><span style="font-size:13px">Sabse Pehle, Sabse Tez Update</span></div>
-<div class="insta">Follow Me 👉 <a href="https://instagram.com/its_varma_307">@its_varma_307</a></div>
-<marquee style="background:yellow;padding:8px;font-weight:bold">AMIT Sarkari Result - SarkariResult.com se Live Update || Follow @its_varma_307</marquee>
+<div class="header"><b>AMIT</b><br>SARKARI RESULT<br><p>🏆 Sabse Pehle, Sabse Tez Update 🏆</p></div>
+<div class="insta">📸 Follow Me 👉 <a href="https://instagram.com/its_varma_307">@its_varma_307</a></div>
 
-<div class="box"><h3>🔴 LIVE - Latest Jobs / Results</h3><div id="live">Loading... Please Wait...</div></div>
-<div class="box"><h3>Latest Jobs (Mere Wale)</h3><div id="jobs"></div></div>
-<div class="box"><h3>Results</h3><div id="results"></div></div>
-<div class="box"><h3>Yojana</h3><div id="yojana"></div></div>
+<img class="banner" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800">
+
+<div class="menu"><div>🏠 HOME</div><div>💼 JOBS</div><div>📄 RESULT</div><div>🎓 YOJANA</div></div>
+
+<marquee style="background:yellow;padding:8px;font-weight:bold">🔥 AMIT Sarkari Result - Live Update || Follow @its_varma_307 || UP Police, SSC, Railway, Army Sab Milega Yaha!</marquee>
+
+<div class="box"><h3>📸 LATEST UPDATES</h3>
+<div class="photo-box">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=300">
+<img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300">
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=300">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=300">
+</div></div>
+
+<div class="box"><h3>🔴 LIVE - SarkariResult.com Se</h3><div id="live">Loading... Please Wait...</div></div>
+<div class="box"><h3>💼 LATEST JOBS</h3><div id="jobs"></div></div>
+<div class="box"><h3>📄 RESULTS</h3><div id="results"></div></div>
+<div class="box"><h3>🎓 YOJANA</h3><div id="yojana"></div></div>
 
 <a class="admin-btn" href="admin.html">🔐 ADMIN LOGIN</a>
+<div class="footer">© 2026 AMIT Sarkari Result | Made by Amit Varma | Follow @its_varma_307</div>
 
 <script src="data.js"></script>
 <script>
-// Apne wale dikhao
-function show(id,list){document.getElementById(id).innerHTML=list.map(x=>`<a href="#">${x} <span style="color:red;font-weight:bold"> NEW</span></a>`).join('')}
+function show(id,list){document.getElementById(id).innerHTML=list.map(x=>`<a href="#">${x} <span class="new">NEW</span></a>`).join('')}
 show('jobs',JOBS);show('results',RESULTS);show('yojana',YOJANA);
-
-// Dusri website - SarkariResult.com se AUTOMATIC
-let rssLink = "https://www.sarkariresult.com/feed";
-fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssLink))
-.then(r=>r.json())
-.then(d=>{
-  if(d.items){
-    let html = d.items.slice(0,15).map(item=>`<a href="${item.link}" target="_blank">${item.title} <span style="color:red;font-weight:bold"> NEW</span></a>`).join('');
-    document.getElementById('live').innerHTML = html;
-  } else {
-    document.getElementById('live').innerHTML = "Abhi Live Update Nahi Aaya, Neeche Wale Dekho";
-  }
-})
-.catch(e=>{
-  document.getElementById('live').innerHTML = "Live Update Load Nahi Hua, Neeche Wale Dekho";
-});
+fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://www.sarkariresult.com/feed"))
+.then(r=>r.json()).then(d=>{
+if(d.items){document.getElementById('live').innerHTML=d.items.slice(0,15).map(item=>`<a href="${item.link}" target="_blank">${item.title} <span class="new">NEW</span></a>`).join('')}
+else{document.getElementById('live').innerHTML="Neeche Wale Dekho"}}
+).catch(e=>{document.getElementById('live').innerHTML="Neeche Wale Dekho"});
 </script>
 </body>
 </html>
