@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head><title>AMIT Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;padding:15px;background:#f2f2f2}
+input,select{width:100%;padding:11px;margin:5px 0;box-sizing:border-box}
+button{width:100%;padding:12px;background:#b30000;color:#fff;border:none;font-weight:bold;font-size:16px}
+textarea{width:100%;height:220px;margin-top:10px}
+</style>
+</head>
+<body>
+<h2>AMIT - ADMIN DASHBOARD</h2>
+<p>Insta: @its_varma_307</p>
+
+<div id="login">
+<input type="password" id="pass" placeholder="Password Daalo">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div id="panel" style="display:none">
+<select id="cat">
+<option value="JOBS">Latest Jobs</option>
+<option value="RESULTS">Results</option>
+<option value="ADMIT">Admit Card</option>
+<option value="YOJANA">Yojana</option>
+</select>
+<input id="title" placeholder="Jaise - UP Police Bharti 2026">
+<button onclick="add()">+ ADD KARO</button>
+<p id="out"></p>
+<textarea id="code" placeholder="Yaha code aayega, isko copy karke data.js me paste kar do"></textarea>
+<p>Is code ko copy karke <b>data.js</b> me paste kar do, website update ho jayegi!</p>
+</div>
+
+<script src="data.js"></script>
+<script>
+let all={JOBS,RESULTS,ADMIT,YOJANA};
+function login(){
+if(document.getElementById('pass').value=='@Amit12'){
+document.getElementById('login').style.display='none';
+document.getElementById('panel').style.display='block';
+}else{alert('Galat Password!')}
+}
+function add(){
+let c=document.getElementById('cat').value;
+let t=document.getElementById('title').value;
+if(!t) return alert('Naam likho!');
+all[c].unshift(t);
+let code=`JOBS = ${JSON.stringify(all.JOBS)};\nRESULTS = ${JSON.stringify(all.RESULTS)};\nADMIT = ${JSON.stringify(all.ADMIT)};\nYOJANA = ${JSON.stringify(all.YOJANA)};`;
+document.getElementById('code').value=code;
+document.getElementById('out').innerHTML='Ho gaya! Neeche wala code copy karo!';
+document.getElementById('title').value='';
+}
+</script>
+</body>
+</html>
